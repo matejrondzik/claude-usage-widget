@@ -1,0 +1,59 @@
+name: ClaudeUsage
+options:
+  bundleIdPrefix: sk.versiontwo
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: NO
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  ClaudeUsage:
+    type: application
+    platform: macOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Claude Usage
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSUIElement: true
+        LSMinimumSystemVersion: "14.0"
+        NSHumanReadableCopyright: ""
+    dependencies:
+      - target: ClaudeUsageWidget
+        embed: true
+        copy:
+          destination: productsDirectory
+          subpath: $(EXTENSIONS_FOLDER_PATH)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sk.versiontwo.ClaudeUsage
+        INFOPLIST_KEY_LSUIElement: YES
+  ClaudeUsageWidget:
+    type: extensionkit-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Claude Usage Widget
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        EXAppExtensionAttributes:
+          EXExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sk.versiontwo.ClaudeUsage.widget
+        SKIP_INSTALL: YES
+        CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
